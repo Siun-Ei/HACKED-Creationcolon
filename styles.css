@@ -22,27 +22,7 @@
     text-align: left;
     
   }
-  .searchbox{
-    display:flex;
-    border-radius: 5px;
-    margin: 6px 20px 0;
-    background-color: #4588e5;
-    padding: 0px;
-    font-size: 13.5px;
-    text-decoration: none; 
-    font-weight: normal;
-    transition: background-color 0.1s ease;
-  }
-  .searchbox:has(.searchtext:focus){
-    background-color: #3e79cc;
-  }
-  .searchbox img{
-    display: block;
-    width: 15px;
-    height: 15px;
-    margin: 12 10;
-  }
-  .searchtext{
+    .searchtext{
       border-radius: 0px 5px 5px 0px;
       background-color: #4588e5;
       padding: 0px;
@@ -58,6 +38,41 @@
   .searchtext:focus{
     background-color: #3e79cc;
   }
+  
+  .searchbox{
+    display:flex;
+    border-radius: 5px;
+    margin: 6px 20px 0;
+    background-color: #4588e5;
+    padding: 0px;
+    font-size: 13.5px;
+    text-decoration: none; 
+    font-weight: normal;
+    transition: background-color 0.1s ease;
+  }
+  .searchbox:has(.searchtext:focus){
+    background-color: #3e79cc;
+  }
+  .searchbtn{
+    display: block;
+    width: 40px;
+    height: 40px;
+    border-radius: 5px 0 0 5px;
+    background-color: #4588e5;
+    transition: background-color 0.1s ease;
+    border: none
+  }
+  .searchbtn img{
+    width: 15px;
+    margin: 0 auto;
+  }
+  .searchbtn:has(+ .searchtext:focus){
+    background-color: #3e79cc;
+  }
+  .searchbtn:focus{
+    outline: none;outline: none;
+  }
+
   nav {
     background-color: #4d97ff;
     width: auto;
@@ -141,7 +156,7 @@
     font-weight: bold;
   }
 
-  .banner a{
+  .donate{
     color:#328554;
     font-weight: bold;
     border-radius: 50px;
@@ -149,8 +164,22 @@
     margin: 0 100px 0 30px;
     padding: 6px 28px;
     text-decoration: none;
-white-space: nowrap;
+    white-space: nowrap;
+    transition: transform 0.2s ease;
+  }
+  .donate:hover{
+    color:#328554;
+    transform: scale(1.05);
+    text-decoration: none;
+  }
+  
+  .banner-scratchlink {
+    color:white;
+    text-decoration: underline;text-decoration: underline;
 
+  }
+  .banner-scratchlink:hover {
+    color:white;
   }
 
   .banner img{

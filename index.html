@@ -22,10 +22,10 @@
       </div>
       <div class="d-none d-md-block nav-search">
         <div class="searchbox">
-          <a href="/">
+          <button class="searchbtn" id="openBtn">
             <img src="./search-glass.png">
-          </a>
-         <input type="text" placeholder="検索" class="searchtext">
+            </button>
+         <input id="urlInput" type="text" placeholder="検索" class="searchtext">
         </div>
       </div>
       <div class="nav-cont2">
@@ -39,8 +39,8 @@
       <div class="banner" id="banner">
         <div class="banner-content">
           <img src="./imgi_1_try-it-icon.svg">
-          <p>Support the internet’s ad-free digital playground and help keep the nonprofit Scratch free for every kid, everywhere.</p>
-          <a href="/"> 寄付</a>
+          <p><a class="banner-scratchlink" href="https://scratch.mit.edu" target="_blank" rel="noreferrer noopener"> Scratch</a>は世界最大の子どものための無料コーディングコミュニティーです。支援をよろしくお願いいたします。</p>
+          <a class="donate" href="https://givebutter.com/support-scratch" target="_blank" rel="noreferrer noopener"> 寄付</a>
         </div>
         <div style="display: flex; align-items: center;">
           <button class="close-btn">
@@ -89,6 +89,26 @@
       btn.closest('.banner').style.display = 'none';
     });
   });
+
+    const input = document.getElementById('urlInput');
+    const button = document.getElementById('openBtn');
+
+    function openLink() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      // 日本語やスペース、記号を安全にURLへ埋め込むためエンコードする
+      const url = 'https://hacked-creation.f5.si/search/projects?q=' + encodeURIComponent(text);
+
+      window.open(url, '_blank', 'noopener');
+    }
+
+    button.addEventListener('click', openLink);
+
+    // Enterキーでも開けるようにする
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') openLink();
+    });
 </script>
 </html>
 

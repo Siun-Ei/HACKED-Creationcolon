@@ -97,7 +97,6 @@
       const text = input.value.trim();
       if (!text) return;
 
-      // 日本語やスペース、記号を安全にURLへ埋め込むためエンコードする
       const url = 'https://hacked-creation.f5.si/search/projects?q=' + encodeURIComponent(text);
 
       window.open(url, '_blank', 'noopener');
@@ -105,7 +104,6 @@
 
     button.addEventListener('click', openLink);
 
-    // Enterキーでも開けるようにする
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') openLink();
     });

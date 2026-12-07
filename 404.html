@@ -1,0 +1,91 @@
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>HACKED Creation: - site</title>
+  <link rel="icon" href="https://hacked-creation.f5.si/HColon-logo2.png">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+  <link rel="stylesheet" href="404.css">
+</head>
+
+
+<body>
+  <nav>
+    <div class="nav-container">
+      <div class="nav-cont1">
+        <a href="/" class="nav-logo">
+          <img src="./logo_bitmap.png">
+        </a>
+        <a href="/" class="nav-but">作る</a>
+        <a href="/" class="nav-but">見る</a>
+        <a href="/" class="nav-but">アイデア</a>
+        <a href="/" class="nav-but">HC:について</a>
+      </div>
+      <div class="d-none d-md-block nav-search">
+        <div class="searchbox">
+          <button class="searchbtn" id="openBtn">
+            <img src="./imgi_5_nav-search-glass.png">
+            </button>
+         <input id="urlInput" type="text" placeholder="検索" class="searchtext">
+        </div>
+      </div>
+      <div class="nav-cont2">
+        <a href="/" class="nav-but"><b>HC:に参加しよう</b></a>
+        <a href="/" class="nav-but"><b>サインイン</b></a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="maincont">
+
+      <div class="box">
+        <div class="box-head"></div>
+        <div class="box-content">
+          <img src="./404-giga.png">
+          <h1>あらまぁ、サーバーが頭を掻いてるよ</h1>
+          <p>お探しのページは見つかりませんでした。urlを確認してください。<br>ここから探しているページを検索できます:</p>
+         <input id="search2" type="text" placeholder="検索">
+
+
+          
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+<script>
+    const input = document.getElementById('urlInput');
+    const button = document.getElementById('openBtn');
+
+    function openLink() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      const url = 'https://hacked-creation.f5.si/search/projects?q=' + encodeURIComponent(text);
+      location.href = url;
+    }
+
+    button.addEventListener('click', openLink);
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') openLink();
+    });
+
+    const input2 = document.getElementById('search2');
+
+    input2.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+
+      // 日本語入力の変換確定のEnterでは開かない
+      if (e.isComposing || e.keyCode === 229) return;
+
+      const text = input2.value.trim();
+      if (!text) return;
+
+      const url = 'https://hacked-creation.f5.si/search/projects?q=' + encodeURIComponent(text);
+        location.href = url;
+    });
+</script>
+</html>
+

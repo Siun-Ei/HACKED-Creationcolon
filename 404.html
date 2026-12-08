@@ -58,8 +58,10 @@
     </div>
   </div>
   
+
+
   <div id="search">
-      <nav>
+  <nav>
     <div class="nav-container">
       <div class="nav-cont1">
         <a href="/" class="nav-logo">
@@ -72,10 +74,10 @@
       </div>
       <div class="d-none d-md-block nav-search">
         <div class="searchbox">
-          <button class="searchbtn" id="openBtn">
+          <button class="searchbtn" id="openBtn2">
             <img src="https://hacked-creation.f5.si/search-glass.png">
             </button>
-         <input id="urlInput" type="text" placeholder="検索" class="searchtext">
+         <input id="urlInput2" type="text" placeholder="検索" class="searchtext">
         </div>
       </div>
       <div class="nav-cont2">
@@ -105,6 +107,23 @@
     button.addEventListener('click', openLink);
 
     input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') openLink();
+    });
+    
+        const input3 = document.getElementById('urlInput2');
+    const button2 = document.getElementById('openBtn');
+
+    function openLink() {
+      const text = input3.value.trim();
+      if (!text) return;
+
+      const url = 'https://hacked-creation.f5.si/search/projects?q=' + encodeURIComponent(text);
+      location.href = url;
+    }
+
+    button2.addEventListener('click', openLink);
+
+    input3.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') openLink();
     });
 

@@ -100,7 +100,7 @@
 
       const url = 'https://hacked-creation.f5.si/search/projects?q=' + encodeURIComponent(text);
 
-      window.open(url, '_blank', 'noopener');
+      location.href = url;
     }
 
     button.addEventListener('click', openLink);

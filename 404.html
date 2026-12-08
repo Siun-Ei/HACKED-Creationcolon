@@ -9,7 +9,57 @@
 
 
 <body>
-  <nav>
+
+
+  <div id="default">
+
+    <nav>
+      <div class="nav-container">
+        <div class="nav-cont1">
+          <a href="/" class="nav-logo">
+            <img src="./logo_bitmap.png">
+          </a>
+          <a href="/" class="nav-but">作る</a>
+          <a href="/" class="nav-but">見る</a>
+          <a href="/" class="nav-but">アイデア</a>
+          <a href="/" class="nav-but">HC:について</a>
+        </div>
+        <div class="d-none d-md-block nav-search">
+          <div class="searchbox">
+            <button class="searchbtn" id="openBtn">
+              <img src="./imgi_5_nav-search-glass.png">
+            </button>
+            <input id="urlInput" type="text" placeholder="検索" class="searchtext">
+          </div>
+        </div>
+        <div class="nav-cont2">
+          <a href="/" class="nav-but"><b>HC:に参加しよう</b></a>
+          <a href="/" class="nav-but"><b>サインイン</b></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="main">
+      <div class="maincont">
+
+        <div class="box">
+          <div class="box-head"></div>
+          <div class="box-content">
+            <img src="./404-giga.png">
+            <h1>あらまぁ、サーバーが頭を掻いてるよ</h1>
+            <p>お探しのページは見つかりませんでした。urlを確認してください。<br>ここから探しているページを検索できます:</p>
+            <input id="search2" type="text" placeholder="検索">
+            <h3>404</h3>
+
+          
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div id="search">
+      <nav>
     <div class="nav-container">
       <div class="nav-cont1">
         <a href="/" class="nav-logo">
@@ -23,36 +73,22 @@
       <div class="d-none d-md-block nav-search">
         <div class="searchbox">
           <button class="searchbtn" id="openBtn">
-            <img src="./imgi_5_nav-search-glass.png">
+            <img src="./search-glass.png">
             </button>
          <input id="urlInput" type="text" placeholder="検索" class="searchtext">
         </div>
       </div>
       <div class="nav-cont2">
-        <a href="/" class="nav-but"><b>HC:に参加しよう</b></a>
-        <a href="/" class="nav-but"><b>サインイン</b></a>
+        <a href="/" class="nav-but">HC:に参加しよう</a>
+        <a href="/" class="nav-but">サインイン</a>
       </div>
     </div>
   </nav>
 
-  <div class="main">
-    <div class="maincont">
-
-      <div class="box">
-        <div class="box-head"></div>
-        <div class="box-content">
-          <img src="./404-giga.png">
-          <h1>あらまぁ、サーバーが頭を掻いてるよ</h1>
-          <p>お探しのページは見つかりませんでした。urlを確認してください。<br>ここから探しているページを検索できます:</p>
-          <input id="search2" type="text" placeholder="検索">
-          <h3>404</h3>
-
-          
-        </div>
-      </div>
-
-    </div>
+      <p>見つかりませんでした</p>
   </div>
+
+
 </body>
 <script>
     const input = document.getElementById('urlInput');
@@ -86,6 +122,12 @@
       const url = 'https://hacked-creation.f5.si/search/projects?q=' + encodeURIComponent(text);
         location.href = url;
     });
+  // ここから
+      const path = location.pathname;
+    const isBlog = path === '/search' || path.startsWith('/search/');
+
+    document.getElementById('default').hidden = isBlog;
+    document.getElementById('search').hidden = !isBlog;
 </script>
 </html>
 
